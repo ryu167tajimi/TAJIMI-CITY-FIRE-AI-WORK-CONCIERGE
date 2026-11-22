@@ -600,4 +600,31 @@ raw.addEventListener('input',render);apply.addEventListener('click',()=>{if(!ite
 </script>
 <script>/* 日付移動：業務計画一覧・業務登録。既存の変更イベントで表示を再描画 */
 (()=>{const shift=(id,delta)=>{const el=document.getElementById(id);if(!el)return;const base=el.value||new Date().toLocaleDateString('sv-SE');const parts=base.split('-').map(Number);if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return;const d=new Date(parts[0],parts[1]-1,parts[2],12);d.setDate(d.getDate()+delta);el.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');el.dispatchEvent(new Event('change',{bubbles:true}));};for(const [button,input,delta] of [['overviewPrevDay','overviewDate',-1],['overviewNextDay','overviewDate',1],['planPrevDay','day',-1],['planNextDay','day',1]]){const b=document.getElementById(button);if(b)b.addEventListener('click',()=>shift(input,delta));}})();
-</script></body></html>
+</script>
+<style>
+#proactiveAssist{border:1px solid #cbddec;border-radius:14px;padding:17px;margin:12px 0 18px;background:#f3f8fc}#proactiveAssist h3{margin:0 0 7px;color:#174d72}#proactiveAssist .assist-item{background:white;border:1px solid #dae5ed;border-radius:10px;padding:12px;margin:9px 0}#proactiveAssist .assist-item p{margin:5px 0;font-size:13px}#proactiveAssist .assist-item button{margin:5px 6px 0 0}#proactiveAssist .assist-note{font-size:12px;color:#526e82}
+</style>
+<script>
+(()=>{'use strict';
+const root=document.createElement('section');root.id='proactiveAssist';root.setAttribute('aria-live','polite');
+const overview=document.getElementById('dailyOverview');overview.insertBefore(root,document.getElementById('dailyNoticePanel'));
+const $=id=>document.getElementById(id),fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const read=()=>{try{return JSON.parse(localStorage.getItem('gyomu_concierge_v02')||'{}')||{}}catch{return {}}};
+const date=s=>new Date(s+'T12:00:00'),diff=(a,b)=>Math.round((date(a)-date(b))/86400000);
+const words=s=>String(s||'').replace(/(実施|予定|訓練|準備|確認|打合せ|合同|について|関係|の|を|する)/g,' ').split(/[\s　、・（）()／/]+/).filter(x=>x.length>=2);
+function card(title,description,action,click){const el=document.createElement('div');el.className='assist-item';const h=document.createElement('strong');h.textContent=title;el.append(h);const p=document.createElement('p');p.textContent=description;el.append(p);if(action){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=action;b.onclick=click;el.append(b)}root.append(el)}
+function render(){const selected=$('overviewDate')?.value||fmt(new Date()),db=read(),all=Array.isArray(db.tasks)?db.tasks:[];root.replaceChildren();const heading=document.createElement('h3');heading.textContent='先回り業務サポート';root.append(heading);const note=document.createElement('p');note.className='assist-note';note.textContent='登録済みの予定・過去履歴から、確認が必要な項目を自動表示します。提案は保存せず、職員が確認して登録します。';root.append(note);
+let count=0;const upcoming=all.filter(t=>t.day>=selected&&diff(t.day,selected)<=7&&!['済み','完了','中止'].includes(t.status)).sort((a,b)=>a.day.localeCompare(b.day));
+for(const t of upcoming.slice(0,8)){const remaining=diff(t.day,selected);const prior=all.filter(x=>x.id!==t.id&&x.day<t.day&&words(t.name).some(w=>(x.name+' '+(x.memo||'')).includes(w))).sort((a,b)=>b.day.localeCompare(a.day))[0];
+if(prior){count++;card('過去記録を発見｜'+t.name,'予定 '+t.day+'（'+(remaining===0?'本日':remaining+'日後')+'）。関連候補：'+prior.day+'「'+prior.name+'」'+(prior.owner?'／担当 '+prior.owner:'')+'。内容と準備事項を確認してください。','前回記録を確認',()=>{document.getElementById('conciergeNav').click();$('conciergeDate').value=t.day;$('conciergeRange').value='60';$('conciergeRefresh').click()})}
+if(remaining<=1){count++;card((remaining===0?'本日':'明日')+'の業務確認｜'+t.name,'担当：'+(t.owner||'未設定')+'／時刻：'+(t.start||'未設定')+'／状態：'+(t.status||'未着手')+'。必要な準備・連絡事項を確認してください。','業務を確認',()=>{document.querySelector('[data-tab="plan"]').click();$('day').value=t.day;$('day').dispatchEvent(new Event('change'))})}}
+const overdue=all.filter(t=>t.day<selected&&!['済み','完了','中止','延期'].includes(t.status)).sort((a,b)=>b.day.localeCompare(a.day));if(overdue.length){count++;card('過去日の未完了業務 '+overdue.length+'件','例：'+overdue.slice(0,3).map(t=>t.day+' '+t.name).join('／')+'。実施状況や延期の要否を確認してください。','進捗管理を開く',()=>document.querySelector('[data-tab="progress"]').click())}
+const missing=upcoming.filter(t=>!t.owner||!t.start);if(missing.length){count++;card('担当・時刻の未設定 '+missing.length+'件',missing.slice(0,3).map(t=>t.day+' '+t.name).join('／')+'。勤務表と照合して設定してください。','業務登録を開く',()=>document.querySelector('[data-tab="plan"]').click())}
+if(!count)card('現在、優先確認の候補はありません','今後7日間の登録業務と過去の未完了記録を確認しました。予定を追加すると、関連記録や確認事項を表示します。');
+const foot=document.createElement('p');foot.className='assist-note';foot.textContent='※この版の先回り判定は端末内の記録を使うルールベース処理です。生成AIの自動推論や外部送信は行いません。過去記録は同じブラウザに保存されたものが対象です。';root.append(foot)}
+$('overviewDate').addEventListener('change',render);document.getElementById('overviewNav').addEventListener('click',()=>setTimeout(render,0));document.addEventListener('click',e=>{if(e.target.closest('#overviewPrevDay,#overviewNextDay'))setTimeout(render,0)});window.addEventListener('storage',render);
+// Open with the proactive dashboard instead of settings.
+document.getElementById('overviewNav').click();render();
+})();
+</script>
+</body></html>
