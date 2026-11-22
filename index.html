@@ -54,6 +54,16 @@
 #smartAssignment .previous-work-card details{border-top:1px solid #dce7ef;padding:10px 14px;font-size:13px}
 #smartAssignment .previous-work-card summary{cursor:pointer;color:#165d8a;font-weight:700}
 #smartAssignment .previous-work-entry{padding:8px 0;border-bottom:1px solid #e2ebf1;white-space:pre-wrap;overflow-wrap:anywhere}
+</style><style>
+/* Ver.5.0: compact proactive panel and inline task registration */
+#proactiveAssist{padding:9px 12px;margin:8px 0 12px;border-radius:10px}
+#proactiveAssist h3{font-size:15px;margin:0 0 2px}
+#proactiveAssist>.assist-note{display:none}
+#proactiveAssist .assist-details summary{cursor:pointer;color:#174d72;font-size:13px;font-weight:600;padding:4px 0}
+#proactiveAssist .assist-details .assist-item{padding:9px;margin:6px 0}
+.sheet-plan-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sheet-add-task{font-size:12px!important;padding:5px 10px!important;min-height:30px!important;white-space:nowrap}
+#overviewAdd[hidden]{display:none!important}
 </style></head><body><header class="brand-header"><div class="brand-department">TAJIMI CITY FIRE DEPARTMENT</div><h1>AI WORK CONCIERGE</h1><div class="brand-japanese">多治見市消防本部 AI業務コンシェルジュ</div></header><main><nav class="tabs no-print" aria-label="機能切替"><button type="button" id="overviewNav">業務計画一覧</button><button type="button" id="conciergeNav">業務コンシェルジュ</button><button type="button" id="homeNav" class="active">設定</button><button data-tab="assignmentMaster">職員名簿・担当設定</button><button data-tab="plan">業務登録</button><button data-tab="photo">写真から入力</button><button data-tab="progress">進捗管理</button><button data-tab="handoff">申し送り</button><button data-tab="printPanel">A4印刷</button><button data-tab="data">データ管理</button><button type="button" id="moreNav" aria-expanded="false">その他の機能 ▾</button></nav>
 <section id="conciergePanel" class="panel no-print" hidden>
 <h2>業務コンシェルジュ</h2><p class="muted">昨年度の実施記録をもとに、今年の準備や確認を提案します。過去に登録されていない内容は推測しません。</p>
@@ -63,9 +73,10 @@
 </section>
 <section id="dailyOverview" class="panel no-print" hidden>
 <div class="overview-top"><div><h2 style="margin-bottom:5px">業務計画一覧</h2><p class="muted" style="margin:0">紙の業務計画表に近い配置で、勤務者と業務をまとめて確認できます。</p></div><div style="max-width:230px"><label for="overviewDate">表示する日付</label><input type="date" id="overviewDate"><div class="actions" style="margin-top:7px;display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="secondary" id="overviewPrevDay">◀ 前の日</button><button type="button" class="secondary" id="overviewNextDay">次の日 ▶</button></div></div></div>
-<section id="dailyNoticePanel" class="daily-notice no-print" style="border:1px solid #d4e0eb;border-radius:12px;padding:14px;margin:12px 0;background:#f8fbfe"><h3 style="margin:0 0 8px">明日への申し送り・周知事項</h3><p class="muted" style="margin:0 0 8px;font-size:12px">各項目の「翌日に送る」ボタン、またはチェックで明日への申し送りを指定できます。チェックした内容は当日の申し送りとして扱わず、翌日の「申し送り・備考」に表示します。</p><label for="noticeInput">内容を入力</label><textarea id="noticeInput" rows="3" placeholder="申し送りや周知事項を入力"></textarea><p class="muted" style="font-size:12px">1件ずつ入力して追加します。各項目のチェックは個別に変更できます。</p><button type="button" id="noticeSave">項目を追加</button><div id="noticeItemList"></div><div id="noticeFeedback" class="muted" role="status" style="font-size:12px;margin-top:6px"></div><h4 style="margin:14px 0 6px">申し送り・備考（選択日：前日からの引継ぎ）</h4><div id="noticeToday" style="white-space:pre-wrap;font-size:13px"></div></section><div id="overviewSheet" class="daily-sheet" aria-live="polite"></div>
-<div class="overview-actions"><button type="button" id="overviewAdd">この日の業務を登録</button><button type="button" class="secondary" id="overviewPrint">A4印刷画面へ</button><button type="button" class="secondary" id="overviewSettings">職員名簿・担当設定</button></div>
+<div id="overviewSheet" class="daily-sheet" aria-live="polite"></div>
+<div class="overview-actions"><button type="button" id="overviewAdd" hidden>この日の業務を登録</button><button type="button" class="secondary" id="overviewPrint">A4印刷画面へ</button><button type="button" class="secondary" id="overviewSettings">職員名簿・担当設定</button></div>
 <p class="muted">勤務グループは4月2日基準の交互勤務による推定です。実際の勤務交代・公休等は必ず勤務表で確認してください。</p>
+<section id="dailyNoticePanel" class="daily-notice no-print" style="border:1px solid #d4e0eb;border-radius:12px;padding:14px;margin:12px 0;background:#f8fbfe"><h3 style="margin:0 0 8px">明日への申し送り・周知事項</h3><p class="muted" style="margin:0 0 8px;font-size:12px">各項目の「翌日に送る」ボタン、またはチェックで明日への申し送りを指定できます。チェックした内容は当日の申し送りとして扱わず、翌日の「申し送り・備考」に表示します。</p><label for="noticeInput">内容を入力</label><textarea id="noticeInput" rows="3" placeholder="申し送りや周知事項を入力"></textarea><p class="muted" style="font-size:12px">1件ずつ入力して追加します。各項目のチェックは個別に変更できます。</p><button type="button" id="noticeSave">項目を追加</button><div id="noticeItemList"></div><div id="noticeFeedback" class="muted" role="status" style="font-size:12px;margin-top:6px"></div><h4 style="margin:14px 0 6px">申し送り・備考（選択日：前日からの引継ぎ）</h4><div id="noticeToday" style="white-space:pre-wrap;font-size:13px"></div></section>
 </section>
 <section id="homeScreen" class="panel no-print" style="display:block">
 <h2>基本設定・勤務グループ</h2><p class="muted">年度・当直の基準日・グループを設定します。職員の追加や変更は「職員名簿を登録・編集」から行います。毎日の業務は上部の「業務登録」から登録してください。</p><p class="muted">4月2日を勤務サイクルの基準日として、第1・第2グループの当直を交互に表示します。初年度の4月2日の当直グループは実際の勤務表に合わせて設定してください。</p>
@@ -76,14 +87,14 @@
 <div class="actions" style="margin-top:14px"><button type="button" id="homeRosterBtn" class="secondary">職員名簿を登録・編集</button></div>
 <p class="muted">※毎日交互の24時間勤務を仮定した計算です。公休・派遣・交代・特別勤務は自動反映されません。実際の勤務表で確認してください。職員名簿は設定画面でのみ入力します。</p>
 </section>
-<section id="assignmentMaster" class="panel no-print" hidden><h2>年度・職員名簿／担当業務</h2><p class="muted">毎年4月1日を基準に、第1・第2グループの職員と主担当・副担当を登録します。署長・会計年度任用職員は日勤帯の共通職員として別枠登録し、両グループに表示します。登録済みの担当を業務の担当候補提案に利用します。</p><div class="grid"><div><label for="masterYear">基準年度（4月開始）</label><select id="masterYear"></select></div><div><label for="masterDepartment">所属</label><select id="masterDepartment"><option>笠原消防署</option><option>南消防署</option><option>北消防署</option><option>消防本部</option><option>市役所その他部署</option></select></div></div><div class="help" style="margin:16px 0"><h3>職員名簿の一括登録</h3><p class="muted">第1・第2グループそれぞれに氏名を入力してください。署長・会計年度任用職員は下の「職員の登録・編集」で別枠として登録すると、両グループの勤務者一覧に表示されます。階級・主担当・副担当は後から追加できます。登録済みの氏名は下の名簿に表示されます。</p><div class="grid"><div><label for="quickG1">第1グループの職員氏名（1行に1名）</label><textarea id="quickG1" rows="6" placeholder="職員A&#10;職員B"></textarea></div><div><label for="quickG2">第2グループの職員氏名（1行に1名）</label><textarea id="quickG2" rows="6" placeholder="職員C&#10;職員D"></textarea></div></div><div class="actions"><button id="quickRosterSave" type="button">職員名簿を一括登録</button><button id="quickRosterClear" type="button" class="secondary">入力欄をクリア</button></div><p id="quickRosterStatus" class="muted" aria-live="polite"></p></div><div class="grid" id="rosterCards" style="margin:15px 0"></div><h3>職員の登録・編集</h3><div class="grid"><div><label for="masterGroup">勤務グループ</label><select id="masterGroup"><option>第1グループ</option><option>第2グループ</option><option>共通・その他</option><option>署長（別枠）</option><option>会計年度任用職員（別枠）</option></select></div><div><label for="masterName">職員氏名</label><input id="masterName" placeholder="例：職員A（試験用）" maxlength="80"></div><div><label for="masterRank">階級</label><select id="masterRank"><option value="">未設定</option><option>消防監</option><option>消防司令長</option><option>消防司令</option><option>消防司令補</option><option>消防士長</option><option>消防副士長</option><option>消防士</option><option>その他・該当なし</option></select></div><div><label for="masterPrimary">主担当（読点区切り）</label><input id="masterPrimary" placeholder="例：警防、訓練" maxlength="400"></div><div><label for="masterEMT"><input type="checkbox" id="masterEMT" style="width:auto"> 救急救命士資格あり</label></div><div><label for="masterSecondary">副担当（読点区切り）</label><input id="masterSecondary" placeholder="例：資器材、点検" maxlength="400"></div></div><div class="actions"><button id="masterSave">名簿・担当を登録／更新</button><button id="masterClear" class="secondary">入力をクリア</button><button id="masterExport" class="secondary">担当表をJSON出力</button><label class="secondary" style="padding:9px;border-radius:8px;cursor:pointer">担当表JSONを読込<input id="masterImport" type="file" accept=".json,application/json" hidden></label></div><h3>年度別の職員・担当一覧</h3><p class="muted">一覧の「↑」「↓」で、同じグループ内の表示順を変更できます。変更は自動保存されます。</p><div id="masterList"></div><p class="notice">試作版のため、保存先はこのブラウザのみです。実際の職員氏名・内部情報は、組織が承認した保存環境で運用できるまで入力しないでください。担当振り分けは候補の提案であり、勤務状況・資格等を考慮した自動確定ではありません。</p><div class="actions"><button id="rosterToPlan" class="secondary">業務計画へ進む</button></div></section><section id="plan" class="panel"><h2>業務の登録・編集</h2><p class="muted">日付と当直グループを確認し、業務内容を入力して「業務を保存」を押してください。</p><div class="actions no-print"><button type="button" class="secondary" id="openRosterSetup">職員名簿・階級・担当を入力／編集する</button></div><div class="grid"><div><label for="day">計画日</label><input id="day" type="date"><div class="actions" style="margin-top:7px;display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="secondary" id="planPrevDay">◀ 前の日</button><button type="button" class="secondary" id="planNextDay">次の日 ▶</button></div></div><div><label for="department">所属</label><select id="department"><option>笠原消防署</option><option>南消防署</option><option>北消防署</option><option>消防本部</option><option>市役所その他部署</option></select></div><div><label for="group">勤務グループ</label><select id="group"><option>第1グループ</option><option>第2グループ</option><option>共通業務</option><option>グループ指定なし</option><option>その他</option></select></div><div><label for="staffCount">当直勤務者数</label><input id="staffCount" type="number" min="0" max="100" value="4"></div></div><label for="members" style="display:none">勤務者・勤務区分</label><textarea id="members" style="display:none" placeholder="例：職員A／勤務、職員B／公休"></textarea><label for="special" style="display:none">特記事項</label><textarea id="special" style="display:none" placeholder="当日の訓練、会議、注意事項など"></textarea><div class="actions"><button id="savePlan">この日の計画情報を保存</button><button id="newTask" class="secondary">業務を追加する</button></div><hr><div class="help no-print" id="smartOrganizePanel" style="margin:12px 0;background:#f2f8fc"><h3>業務内容メモ</h3><p class="muted">順不同の文章や箇条書きで入力すると、業務候補・区分・開始時刻・終了時刻を下に表示します。「9時から45分間」は09:00〜09:45、「9時から40～50分程度」は09:00〜09:50として計算します。候補を選び、内容を確認して保存してください。</p><textarea id="smartRaw" rows="5" placeholder="例：明日9時から車庫でポンプ点検、資器材確認"></textarea><div class="actions"><button type="button" id="smartOrganize">選んだ業務を下の登録欄に反映</button></div><div id="smartOrganizeResult" class="muted" aria-live="polite"></div></div><h3 id="formTitle">業務を登録</h3><input id="editId" type="hidden"><div class="grid"><div><label for="taskName">整理後の業務名</label><input id="taskName" maxlength="150" placeholder="例：合同訓練"></div><div><label for="taskDepartment">業務の所属</label><select id="taskDepartment"><option>笠原消防署</option><option>南消防署</option><option>北消防署</option><option>消防本部</option><option>市役所その他部署</option></select></div><div><label for="taskSection">消防本部の担当課（必要時に選択）</label><select id="taskSection"></select></div><div><label for="taskGroup">業務のグループ</label><select id="taskGroup"><option>第1グループ</option><option>第2グループ</option><option>共通業務</option><option>グループ指定なし</option><option>その他</option></select></div><div><label for="category">区分</label><select id="category"><option>署内業務</option><option>署外業務</option><option>訓練</option><option>教養</option><option>点検</option><option>その他</option></select></div><div><label for="start">開始時刻</label><input id="start" type="time" value="09:00"></div><div><label for="end">終了時刻</label><input id="end" type="time"></div><div><label for="owner">担当者（登録された担当から選択）</label><input id="owner" maxlength="100"><button type="button" class="secondary" id="suggestOwner" style="margin-top:6px">4月の担当表から候補を提案</button><p id="ownerReason" class="muted"></p></div><div><label for="priority">優先度</label><select id="priority"><option>高</option><option selected>中</option><option>低</option></select></div><div><label for="status">進捗</label><select id="status"><option>未着手</option><option>実施中</option><option>完了</option><option>済み</option><option>延期</option><option>中止</option><option>保留</option></select></div></div><div id="postponeFields" class="help no-print" hidden style="background:#fff7e9;margin:12px 0"><strong>延期後の予定を入力</strong><p class="muted">延期前の日時は履歴に残します。延期後の日付と時間を指定して保存してください。</p><div class="grid"><div><label for="postponeDay">延期後の日付</label><input type="date" id="postponeDay"></div><div><label for="postponeStart">延期後の開始時刻</label><input type="time" id="postponeStart"></div><div><label for="postponeEnd">延期後の終了時刻</label><input type="time" id="postponeEnd"></div></div></div><div class="help no-print" style="margin:12px 0;background:#f5f9fc"><h3 style="margin-top:0">勤務状況と担当者の確認</h3><p class="muted">休暇・公休・非番の職員は自動割当の候補から除外します。特別に出向・対応する場合だけ下のボタンから登録できます。</p><div id="attendanceSummary" class="help" style="margin:10px 0;background:#edf7f5" aria-live="polite"></div><div class="actions"><button type="button" class="secondary" id="togglePartialAttendance" aria-expanded="false">＋ 時間単位の休暇・病院実習などを入力</button></div><div id="partialAttendancePanel" hidden class="help" style="background:#fff;margin:8px 0"><p class="muted">終日休暇・公休等は上の勤務区分で設定してください。病院実習、時間休、半日休暇はここに時間帯を入力します。複数の時間帯を登録できます。</p><div class="grid"><div><label for="partialPerson">対象職員</label><select id="partialPerson"></select></div><div><label for="partialKind">区分</label><select id="partialKind"><option>病院実習</option><option>時間休暇</option><option>半日休暇</option><option>夏休み</option><option>年休</option><option>忌引き</option><option>病欠</option><option>結婚休暇</option><option>子の看護休暇</option><option>その他の不在</option></select></div><div><label for="partialFrom">開始</label><input type="time" id="partialFrom" value="09:00"></div><div><label for="partialTo">終了</label><input type="time" id="partialTo" value="17:15"></div></div><div class="actions"><button type="button" id="partialAdd">この時間帯を登録</button></div><div id="partialList"></div></div><div id="attendanceRows"></div><div class="actions"><button type="button" class="secondary" id="showSpecialDuty" aria-expanded="false">＋ 公休・非番等での出向・対応を入力</button></div><div id="specialDutyFields" hidden><label for="specialDutyPerson">対応する職員</label><select id="specialDutyPerson"><option value="">選択してください</option></select><label for="specialDutyType">勤務区分</label><select id="specialDutyType"><option value="">選択してください</option><option>非番</option><option>公休</option><option>休暇</option><option>その他</option></select><label for="specialDutyReason">出向・対応内容（理由）</label><input id="specialDutyReason" maxlength="250" placeholder="例：合同訓練のため公休出勤（予定）"><p class="muted">特別対応は通常の自動割当とは別扱いです。本人・管理者の確認後に登録してください。</p></div></div><label for="taskMemo">内容・補足</label><textarea id="taskMemo"></textarea><div id="conflictWarning" class="help no-print" role="alert" aria-live="assertive" style="display:none;border:2px solid #c87512;background:#fff4df;margin:12px 0"><h3>⚠️ 業務時間が重なっています</h3><div id="conflictDetails"></div><p>予定を確認してください。重複に問題がない場合は「問題なし」でそのまま登録できます。</p><div class="actions"><button type="button" id="conflictAccept">問題なし・このまま登録</button><button type="button" class="secondary" id="conflictEdit">時刻・担当を修正する</button></div></div><div class="actions"><button id="saveTask">業務を保存</button><button id="resetTask" class="secondary">入力をクリア</button></div><div id="similarPanel" class="help no-print" style="margin-top:18px"><h3>🔎 過去の類似業務コンシェルジュ</h3><p class="muted">業務名・区分・補足内容を照合し、関連性が高い場合だけ候補を提案します。候補の採用は手動です。</p><div class="actions"><button id="searchSimilar" class="secondary">過去の業務を再検索</button><button id="hideSimilar" class="secondary">今回は不要</button><label style="display:inline-flex;align-items:center;gap:5px;margin:0"><input type="checkbox" id="autoSimilar" checked style="width:auto">登録時に自動提案</label></div><div id="similarResults" aria-live="polite" style="margin-top:10px">業務を登録するか、業務名を入力して「過去の業務を再検索」を押してください。</div></div><h3>この日の業務一覧</h3><div id="planList"></div></section>
+<section id="assignmentMaster" class="panel no-print" hidden><h2>年度・職員名簿／担当業務</h2><p class="muted">毎年4月1日を基準に、第1・第2グループの職員と主担当・副担当を登録します。署長・会計年度任用職員は日勤帯の共通職員として別枠登録し、両グループに表示します。登録済みの担当を業務の担当候補提案に利用します。</p><div class="grid"><div><label for="masterYear">基準年度（4月開始）</label><select id="masterYear"></select></div><div><label for="masterDepartment">所属</label><select id="masterDepartment"><option>笠原消防署</option><option>南消防署</option><option>北消防署</option><option>消防本部</option><option>市役所その他部署</option></select></div></div><div class="help" style="margin:16px 0"><h3>職員名簿の一括登録</h3><p class="muted">第1・第2グループそれぞれに氏名を入力してください。署長・会計年度任用職員は下の「職員の登録・編集」で別枠として登録すると、両グループの勤務者一覧に表示されます。階級・主担当・副担当は後から追加できます。登録済みの氏名は下の名簿に表示されます。</p><div class="grid"><div><label for="quickG1">第1グループの職員氏名（1行に1名）</label><textarea id="quickG1" rows="6" placeholder="職員A&#10;職員B"></textarea></div><div><label for="quickG2">第2グループの職員氏名（1行に1名）</label><textarea id="quickG2" rows="6" placeholder="職員C&#10;職員D"></textarea></div></div><div class="actions"><button id="quickRosterSave" type="button">職員名簿を一括登録</button><button id="quickRosterClear" type="button" class="secondary">入力欄をクリア</button></div><p id="quickRosterStatus" class="muted" aria-live="polite"></p></div><div class="grid" id="rosterCards" style="margin:15px 0"></div><h3>職員の登録・編集</h3><div class="grid"><div><label for="masterGroup">勤務グループ</label><select id="masterGroup"><option>第1グループ</option><option>第2グループ</option><option>共通・その他</option><option>署長（別枠）</option><option>会計年度任用職員（別枠）</option></select></div><div><label for="masterName">職員氏名</label><input id="masterName" placeholder="例：職員A（試験用）" maxlength="80"></div><div><label for="masterRank">階級</label><select id="masterRank"><option value="">未設定</option><option>消防監</option><option>消防司令長</option><option>消防司令</option><option>消防司令補</option><option>消防士長</option><option>消防副士長</option><option>消防士</option><option>その他・該当なし</option></select></div><div><label for="masterPrimary">主担当（読点区切り）</label><input id="masterPrimary" placeholder="例：警防、訓練" maxlength="400"></div><div><label for="masterEMT"><input type="checkbox" id="masterEMT" style="width:auto"> 救急救命士資格あり</label></div><div><label for="masterSecondary">副担当（読点区切り）</label><input id="masterSecondary" placeholder="例：資器材、点検" maxlength="400"></div></div><div class="actions"><button id="masterSave">名簿・担当を登録／更新</button><button id="masterClear" class="secondary">入力をクリア</button><button id="masterExport" class="secondary">担当表をJSON出力</button><label class="secondary" style="padding:9px;border-radius:8px;cursor:pointer">担当表JSONを読込<input id="masterImport" type="file" accept=".json,application/json" hidden></label></div><h3>年度別の職員・担当一覧</h3><p class="muted">一覧の「↑」「↓」で、同じグループ内の表示順を変更できます。変更は自動保存されます。</p><div id="masterList"></div><p class="notice">試作版のため、保存先はこのブラウザのみです。実際の職員氏名・内部情報は、組織が承認した保存環境で運用できるまで入力しないでください。担当振り分けは候補の提案であり、勤務状況・資格等を考慮した自動確定ではありません。</p><div class="actions"><button id="rosterToPlan" class="secondary">業務計画へ進む</button></div></section><section id="plan" class="panel"><h2>業務の登録・編集</h2><p class="muted">日付と当直グループを確認し、業務内容を入力して「業務を保存」を押してください。</p><div class="actions no-print"><button type="button" class="secondary" id="openRosterSetup">職員名簿・階級・担当を入力／編集する</button></div><div class="grid"><div><label for="day">計画日</label><input id="day" type="date"><div class="actions" style="margin-top:7px;display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="secondary" id="planPrevDay">◀ 前の日</button><button type="button" class="secondary" id="planNextDay">次の日 ▶</button></div></div><div><label for="department">所属</label><select id="department"><option>笠原消防署</option><option>南消防署</option><option>北消防署</option><option>消防本部</option><option>市役所その他部署</option></select></div><div><label for="group">勤務グループ</label><select id="group"><option>第1グループ</option><option>第2グループ</option><option>共通業務</option><option>グループ指定なし</option><option>その他</option></select></div><div><label for="staffCount">当直勤務者数</label><input id="staffCount" type="number" min="0" max="100" value="4"></div></div><label for="members" style="display:none">勤務者・勤務区分</label><textarea id="members" style="display:none" placeholder="例：職員A／勤務、職員B／公休"></textarea><label for="special" style="display:none">特記事項</label><textarea id="special" style="display:none" placeholder="当日の訓練、会議、注意事項など"></textarea><div class="actions"><button id="savePlan">この日の計画情報を保存</button><button id="newTask" class="secondary">業務を追加する</button></div><hr><div class="help no-print" id="smartOrganizePanel" style="margin:12px 0;background:#f2f8fc"><h3>業務内容メモ</h3><p class="muted">メモを入力すると、最初の業務候補の業務名・区分（署内業務／署外業務）・開始時刻・終了時刻・内容を下の登録欄に自動反映します。複数件の場合は候補から選択できます。「9時から45分間」は09:00〜09:45、「9時から40～50分程度」は09:00〜09:50として計算します。候補を選び、内容を確認して保存してください。</p><textarea id="smartRaw" rows="5" placeholder="例：明日9時から車庫でポンプ点検、資器材確認"></textarea><div class="actions"><button type="button" id="smartOrganize">選んだ業務を下の登録欄に反映</button><button type="button" id="clearSmartMemo" class="secondary">入力した業務内容を削除</button></div><div id="smartOrganizeResult" class="muted" aria-live="polite"></div></div><h3 id="formTitle">業務を登録</h3><input id="editId" type="hidden"><div class="grid"><div><label for="taskName">整理後の業務名</label><input id="taskName" maxlength="150" placeholder="例：合同訓練"></div><div><label for="taskDepartment">業務の所属</label><select id="taskDepartment"><option>笠原消防署</option><option>南消防署</option><option>北消防署</option><option>消防本部</option><option>市役所その他部署</option></select></div><div><label for="taskSection">消防本部の担当課（必要時に選択）</label><select id="taskSection"></select></div><div><label for="taskGroup">業務のグループ</label><select id="taskGroup"><option>第1グループ</option><option>第2グループ</option><option>共通業務</option><option>グループ指定なし</option><option>その他</option></select></div><div><label for="category">区分</label><select id="category"><option>署内業務</option><option>署外業務</option></select></div><div><label for="start">開始時刻</label><input id="start" type="time" value="09:00"></div><div><label for="end">終了時刻</label><input id="end" type="time" value="10:00"></div><div><label for="owner">担当者（登録された担当から選択）</label><input id="owner" maxlength="100"><button type="button" class="secondary" id="suggestOwner" style="margin-top:6px">4月の担当表から候補を提案</button><p id="ownerReason" class="muted"></p></div><div><label for="priority">優先度</label><select id="priority"><option>高</option><option selected>中</option><option>低</option></select></div><div><label for="status">進捗</label><select id="status"><option>未着手</option><option>実施中</option><option>完了</option><option>済み</option><option>延期</option><option>中止</option><option>保留</option></select></div></div><div id="postponeFields" class="help no-print" hidden style="background:#fff7e9;margin:12px 0"><strong>延期後の予定を入力</strong><p class="muted">延期前の日時は履歴に残します。延期後の日付と時間を指定して保存してください。</p><div class="grid"><div><label for="postponeDay">延期後の日付</label><input type="date" id="postponeDay"></div><div><label for="postponeStart">延期後の開始時刻</label><input type="time" id="postponeStart"></div><div><label for="postponeEnd">延期後の終了時刻</label><input type="time" id="postponeEnd"></div></div></div><div class="help no-print" style="margin:12px 0;background:#f5f9fc"><h3 style="margin-top:0">勤務状況と担当者の確認</h3><p class="muted">休暇・公休・非番の職員は自動割当の候補から除外します。特別に出向・対応する場合だけ下のボタンから登録できます。</p><div id="attendanceSummary" class="help" style="margin:10px 0;background:#edf7f5" aria-live="polite"></div><div class="actions"><button type="button" class="secondary" id="togglePartialAttendance" aria-expanded="false">＋ 時間単位の休暇・病院実習などを入力</button></div><div id="partialAttendancePanel" hidden class="help" style="background:#fff;margin:8px 0"><p class="muted">終日休暇・公休等は上の勤務区分で設定してください。病院実習、時間休、半日休暇はここに時間帯を入力します。複数の時間帯を登録できます。</p><div class="grid"><div><label for="partialPerson">対象職員</label><select id="partialPerson"></select></div><div><label for="partialKind">区分</label><select id="partialKind"><option>病院実習</option><option>時間休暇</option><option>半日休暇</option><option>夏休み</option><option>年休</option><option>忌引き</option><option>病欠</option><option>結婚休暇</option><option>子の看護休暇</option><option>その他の不在</option></select></div><div><label for="partialFrom">開始</label><input type="time" id="partialFrom" value="09:00"></div><div><label for="partialTo">終了</label><input type="time" id="partialTo" value="17:15"></div></div><div class="actions"><button type="button" id="partialAdd">この時間帯を登録</button></div><div id="partialList"></div></div><div id="attendanceRows"></div><div class="actions"><button type="button" class="secondary" id="showSpecialDuty" aria-expanded="false">＋ 公休・非番等での出向・対応を入力</button></div><div id="specialDutyFields" hidden><label for="specialDutyPerson">対応する職員</label><select id="specialDutyPerson"><option value="">選択してください</option></select><label for="specialDutyType">勤務区分</label><select id="specialDutyType"><option value="">選択してください</option><option>非番</option><option>公休</option><option>休暇</option><option>その他</option></select><label for="specialDutyReason">出向・対応内容（理由）</label><input id="specialDutyReason" maxlength="250" placeholder="例：合同訓練のため公休出勤（予定）"><p class="muted">特別対応は通常の自動割当とは別扱いです。本人・管理者の確認後に登録してください。</p></div></div><label for="taskMemo">内容・補足</label><textarea id="taskMemo"></textarea><div id="conflictWarning" class="help no-print" role="alert" aria-live="assertive" style="display:none;border:2px solid #c87512;background:#fff4df;margin:12px 0"><h3>⚠️ 業務時間が重なっています</h3><div id="conflictDetails"></div><p>予定を確認してください。重複に問題がない場合は「問題なし」でそのまま登録できます。</p><div class="actions"><button type="button" id="conflictAccept">問題なし・このまま登録</button><button type="button" class="secondary" id="conflictEdit">時刻・担当を修正する</button></div></div><div class="actions"><button id="saveTask">業務を保存</button><button id="resetTask" class="secondary">入力をクリア</button></div><div id="similarPanel" class="help no-print" style="margin-top:18px"><h3>🔎 過去の類似業務コンシェルジュ</h3><p class="muted">業務名・区分・補足内容を照合し、関連性が高い場合だけ候補を提案します。候補の採用は手動です。</p><div class="actions"><button id="searchSimilar" class="secondary">過去の業務を再検索</button><button id="hideSimilar" class="secondary">今回は不要</button><label style="display:inline-flex;align-items:center;gap:5px;margin:0"><input type="checkbox" id="autoSimilar" checked style="width:auto">登録時に自動提案</label></div><div id="similarResults" aria-live="polite" style="margin-top:10px">業務を登録するか、業務名を入力して「過去の業務を再検索」を押してください。</div></div><h3>この日の業務一覧</h3><div id="planList"></div></section>
 <section class="panel no-print" id="bulkPanel"><h2>📝 箇条書きから業務をまとめて登録・担当振り分け</h2><p class="muted">1行につき1業務を入力してください。表現を整理し、区分と担当候補を提案します。保存前に自由に修正できます。外部AIへの送信はありません。</p><label for="bulkInput">業務メモ（箇条書き）</label><textarea id="bulkInput" rows="7" placeholder="・訓練の打合せ&#10;・ホース点検&#10;・報告書作成&#10;・来月の訓練準備"></textarea><div class="actions"><button id="bulkAnalyze">業務を整理・担当候補を提案</button><button class="secondary" id="bulkClear">入力をクリア</button></div><p class="muted">担当候補は、勤務者欄に「職員A／警防担当」のように登録した場合に担当分野と照合します。候補が不明なときは未割当とします。</p><div id="bulkPreview" aria-live="polite"></div></section><section class="panel no-print" id="officialPanel"><h2>✍️ 箇条書きから公的文章へ整える</h2><p class="muted">原文の事実を保ちながら、表記・語尾を整えます。端末内の簡易変換と、ChatGPTに貼り付ける詳細推敲依頼を選べます。自動で業務データは変更しません。</p><label for="officialSource">元の業務メモ</label><textarea id="officialSource" rows="6" placeholder="訓練の打合せ&#10;ホースの数を確認&#10;前回の問題点を確認&#10;訓練後に報告書を作る"></textarea><label for="officialStyle">文書の用途</label><select id="officialStyle"><option value="standard">公的文章（標準）</option><option value="plan">業務計画表（簡潔）</option><option value="handoff">申し送り（明確）</option><option value="report">報告書（予定・実績を区別）</option></select><div class="actions" style="margin-top:12px"><button id="officialConvert">端末内で文章を整える</button><button id="officialFromBulk" class="secondary">上の箇条書きを取り込む</button><button id="officialPrompt" class="secondary">ChatGPT用の推敲依頼を作成</button></div><label for="officialResult">修正案（自由に編集できます）</label><textarea id="officialResult" rows="8" placeholder="ここに修正案が表示されます"></textarea><div class="actions"><button id="officialCopy" class="secondary">修正案をコピー</button><button id="officialToBulk" class="secondary">業務一括登録欄へ反映</button><button id="officialOpenChat" class="secondary">ChatGPTを開く</button></div><p class="muted" id="officialStatus">※端末内変換は定型的な言い換えです。高度な文章推敲にはChatGPTへの手動貼付けが必要です。公文書としての適否は職員が確認してください。</p></section><section class="panel no-print" id="autoDocs"><h2>📄 業務の自動準備・様式記入支援</h2><p class="notice">登録済みの業務から記入可能な項目を転記し、文書の下書きを作成します。正式な庁内様式そのものではありません。未確定情報や実施結果は自動で作りません。承認前の送信・提出は行いません。</p><div class="grid"><div><label for="docTask">対象の登録業務</label><select id="docTask"></select></div><div><label for="docType">作成する文書</label><select id="docType"><option value="plan">実施計画書（汎用下書き）</option><option value="request">依頼文（汎用下書き）</option><option value="check">準備チェック表</option><option value="report">実施報告書（未実施は空欄）</option></select></div></div><div class="actions"><button id="docGenerate">登録データから下書きを作成</button><button id="docFind" class="secondary">過去の類似業務を探す</button></div><label for="docDraft">文書案（編集可能・保存前に確認）</label><textarea id="docDraft" rows="16" placeholder="対象業務を選択して下書きを作成してください"></textarea><label style="display:flex;gap:8px;align-items:center"><input id="docConfirm" type="checkbox" style="width:auto"> 記載内容と未確定事項を確認した</label><div class="actions"><button id="docSave">確認済み下書きを端末内に保存</button><button id="docCopy" class="secondary">文書案をコピー</button><button id="docPrint" class="secondary">文書案を印刷</button><button id="docPrompt" class="secondary">ChatGPT相談文を作成</button></div><p class="muted" id="docStatus">業務データにない情報は「【要確認】」と表示します。実際の公的様式を自動記入するには、承認済みの様式ファイルと項目対応表が別途必要です。</p><h3>保存済みの下書き</h3><div id="docSaved"></div></section><section id="photo" class="panel" hidden><h2>写真から業務計画を入力</h2><p class="help">写真を選択すると画面内で拡大確認できます。写真から日本語の文字を読み取り、業務内容メモに反映できます。読み取り結果は必ず確認してください。初回のOCR実行時には外部配信元から認識プログラム・言語データを取得します。画像の認識処理はブラウザ内で行います。手書きや不鮮明な資料は誤読する場合があります。</p><label for="photoFile">写真を選択（端末内表示のみ）</label><input id="photoFile" type="file" accept="image/*" capture="environment"><div style="margin:12px 0"><img id="photoPreview" class="photo" alt="選択した業務計画表の写真" hidden></div><div class="actions"><button type="button" id="photoOCR">写真の文字を読み取る（OCR）</button><button type="button" id="photoToMemo" class="secondary">読み取った文章を業務内容メモへ反映</button><button id="goPlan" class="secondary">業務登録画面へ</button><button id="clearPhoto" class="secondary">写真表示を消す</button></div><p id="photoOCRStatus" class="muted" aria-live="polite">画像を選択して「写真の文字を読み取る」を押してください。</p><label for="photoOCRText">読み取り結果（編集してから反映）</label><textarea id="photoOCRText" rows="8" placeholder="読み取った文章をここで確認・修正します"></textarea><p class="muted">OCRは文字認識です。日付・時間・担当者の確定は行いません。業務内容メモで候補を確認し、1件ずつ保存してください。画像は業務データに保存しません。</p></section>
 <section id="progress" class="panel" hidden><h2>進捗管理</h2><div class="stats"><div class="stat">全業務<strong id="mTotal">0</strong></div><div class="stat">未着手<strong id="mTodo">0</strong></div><div class="stat">実施中<strong id="mDoing">0</strong></div><div class="stat">完了<strong id="mDone">0</strong></div></div><label for="filter">表示区分</label><select id="filter"><option value="all">全日付</option><option value="day">選択日のみ</option><option value="pending">未完了のみ</option></select><div id="progressList"></div></section>
 <section id="handoff" class="panel" hidden><h2>申し送り管理</h2><p class="muted">未完了業務から申し送り候補を表示します。申し送り内容は日付別に保存します。</p><label for="handoffText">次勤務への申し送り</label><textarea id="handoffText" placeholder="注意事項、未処理案件、次勤務での対応など"></textarea><div class="actions"><button id="saveHandoff">申し送りを保存</button><button id="copyHandoff" class="secondary">申し送りをコピー</button></div><h3>未完了の業務（選択日）</h3><div id="handoffTasks"></div></section>
 <section id="printPanel" class="panel" hidden><h2 class="no-print">業務計画表 A4縦</h2><p class="muted no-print">写真の様式を参考にした印刷用レイアウトです。原本と完全一致する複製ではありません。</p><div id="paper" class="paper"></div><div class="actions no-print"><button id="printBtn">A4で印刷／PDF保存</button></div></section>
 <section id="data" class="panel" hidden><h2>データ管理・バックアップ</h2><p>業務・日付別計画・申し送りをJSON形式でバックアップできます。共有サーバーへの自動同期はありません。</p><div class="actions"><button id="export">バックアップを書き出す</button><button id="exportCsv" class="secondary">業務一覧CSV</button></div><label for="import">バックアップJSONを読み込む</label><input id="import" type="file" accept=".json,application/json"><p class="muted">読み込みは現在のデータを置き換えます。必ず先にバックアップしてください。</p><button id="wipe" class="danger">端末内の試作データをすべて削除</button><hr><h3>AI業務改善の相談</h3><p>業務改善案の検討依頼文を作成します。外部AIへの送信は自動では行いません。</p><label for="problem">改善したい業務（機密情報を除く）</label><textarea id="problem"></textarea><button id="makePrompt">相談文を作成</button><pre id="prompt" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><button id="copyPrompt" class="secondary">相談文をコピー</button><button id="openChat" class="secondary">ChatGPTを開く</button></section></main><div id="toast" role="status"></div>
 <script>
-'use strict';const $=id=>document.getElementById(id),KEY='gyomu_concierge_v02';let state={plans:{},tasks:[],handoffs:{}};try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'&&!Array.isArray(s))state={plans:s.plans||{},tasks:Array.isArray(s.tasks)?s.tasks:[],handoffs:s.handoffs||{}}}catch{}const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};$('day').value=today();const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render();toast('保存しました')}catch{alert('保存できません。ブラウザの容量・設定を確認してください')}}function tab(id){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));render();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));function plan(){return state.plans[$('day').value]||{department:'笠原消防署',group:'第1グループ',staffCount:4,members:'',special:''}}function loadDay(){const p=plan();$('department').value=p.department||'笠原消防署';$('group').value=p.group||'第1グループ';$('staffCount').value=p.staffCount??4;$('members').value=p.members||'';$('special').value=p.special||'';$('handoffText').value=state.handoffs[$('day').value]||'';resetTask();render()}$('day').onchange=loadDay;$('department').addEventListener('change',()=>{if(!$('editId').value)$('taskDepartment').value=$('department').value});$('group').addEventListener('change',()=>{if(!$('editId').value)$('taskGroup').value=$('group').value});$('savePlan').onclick=()=>{state.plans[$('day').value]={department:$('department').value,group:$('group').value,staffCount:Number($('staffCount').value)||0,members:$('members').value.slice(0,3000),special:$('special').value.slice(0,3000)};persist()};function resetTask(){$('editId').value='';['taskName','start','end','owner','taskMemo'].forEach(id=>$(id).value='');$('start').value='09:00';$('taskDepartment').value=$('department').value;$('taskGroup').value=$('group').value;$('category').value='署内業務';$('priority').value='中';$('status').value='未着手';$('postponeFields').hidden=true;$('postponeDay').value='';$('postponeStart').value='';$('postponeEnd').value='';$('formTitle').textContent='業務を登録'}$('resetTask').onclick=resetTask;$('newTask').onclick=()=>{resetTask();$('taskName').focus()};$('saveTask').onclick=()=>{const name=$('taskName').value.trim(),day=$('day').value;if(!name)return alert('業務内容を入力してください');if($('start').value&&$('end').value&&$('end').value<$('start').value&&!confirm('終了時刻が開始時刻より早くなっています。保存しますか？'))return;const id=$('editId').value||uid();const original=state.tasks.find(x=>x.id===id);const postponed=$('status').value==='延期';if(postponed&&!$('postponeDay').value)return alert('延期後の日付を指定してください');if(postponed&&$('postponeStart').value&&$('postponeEnd').value&&$('postponeEnd').value<$('postponeStart').value)return alert('延期後の終了時刻を確認してください');const newDay=postponed?$('postponeDay').value:day;const t={id,day:newDay,name:name.slice(0,150),department:$('taskDepartment').value,group:$('taskGroup').value,category:$('category').value,start:postponed?$('postponeStart').value:$('start').value,end:postponed?$('postponeEnd').value:$('end').value,postponements:postponed?[...(original?.postponements||[]),{day:original?.day||day,start:original?.start||$('start').value,end:original?.end||$('end').value,changedAt:new Date().toISOString()}]:(original?.postponements||[]),owner:$('owner').value.slice(0,100),priority:$('priority').value,status:$('status').value,memo:$('taskMemo').value.slice(0,3000),specialDuty: $('specialDutyFields').hidden?null:($('specialDutyPerson').value&&$('specialDutyType').value?{person:$('specialDutyPerson').value,type:$('specialDutyType').value,reason:$('specialDutyReason').value.slice(0,250)}:null)};if(t.specialDuty&&(!t.specialDuty.reason.trim()||!['非番','公休','休暇','その他'].includes(t.specialDuty.type)))return alert('特別対応の内容・勤務区分を確認してください');const conflicts=findTimeConflicts(t);if(conflicts.length){showSmartConflicts(t,conflicts);return}commitTask(t)};let pendingConflictTask=null;
+'use strict';const $=id=>document.getElementById(id),KEY='gyomu_concierge_v02';let state={plans:{},tasks:[],handoffs:{}};try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'&&!Array.isArray(s))state={plans:s.plans||{},tasks:Array.isArray(s.tasks)?s.tasks:[],handoffs:s.handoffs||{}}}catch{}const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};$('day').value=today();const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render();toast('保存しました')}catch{alert('保存できません。ブラウザの容量・設定を確認してください')}}function tab(id){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));render();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));function plan(){return state.plans[$('day').value]||{department:'笠原消防署',group:'第1グループ',staffCount:4,members:'',special:''}}function loadDay(){const p=plan();$('department').value=p.department||'笠原消防署';$('group').value=p.group||'第1グループ';$('staffCount').value=p.staffCount??4;$('members').value=p.members||'';$('special').value=p.special||'';$('handoffText').value=state.handoffs[$('day').value]||'';resetTask();render()}$('day').onchange=loadDay;$('department').addEventListener('change',()=>{if(!$('editId').value)$('taskDepartment').value=$('department').value});$('group').addEventListener('change',()=>{if(!$('editId').value)$('taskGroup').value=$('group').value});$('savePlan').onclick=()=>{state.plans[$('day').value]={department:$('department').value,group:$('group').value,staffCount:Number($('staffCount').value)||0,members:$('members').value.slice(0,3000),special:$('special').value.slice(0,3000)};persist()};function resetTask(){$('editId').value='';['taskName','start','end','owner','taskMemo'].forEach(id=>$(id).value='');$('start').value='09:00';$('end').value='10:00';$('taskDepartment').value=$('department').value;$('taskGroup').value=$('group').value;$('category').value='署内業務';$('priority').value='中';$('status').value='未着手';$('postponeFields').hidden=true;$('postponeDay').value='';$('postponeStart').value='';$('postponeEnd').value='';$('formTitle').textContent='業務を登録'}$('resetTask').onclick=resetTask;$('newTask').onclick=()=>{resetTask();$('taskName').focus()};$('saveTask').onclick=()=>{const name=$('taskName').value.trim(),day=$('day').value;if(!name)return alert('業務内容を入力してください');if($('start').value&&$('end').value&&$('end').value<$('start').value&&!confirm('終了時刻が開始時刻より早くなっています。保存しますか？'))return;const id=$('editId').value||uid();const original=state.tasks.find(x=>x.id===id);const postponed=$('status').value==='延期';if(postponed&&!$('postponeDay').value)return alert('延期後の日付を指定してください');if(postponed&&$('postponeStart').value&&$('postponeEnd').value&&$('postponeEnd').value<$('postponeStart').value)return alert('延期後の終了時刻を確認してください');const newDay=postponed?$('postponeDay').value:day;const t={id,day:newDay,name:name.slice(0,150),department:$('taskDepartment').value,group:$('taskGroup').value,category:$('category').value,start:postponed?$('postponeStart').value:$('start').value,end:postponed?$('postponeEnd').value:$('end').value,postponements:postponed?[...(original?.postponements||[]),{day:original?.day||day,start:original?.start||$('start').value,end:original?.end||$('end').value,changedAt:new Date().toISOString()}]:(original?.postponements||[]),owner:$('owner').value.slice(0,100),priority:$('priority').value,status:$('status').value,memo:$('taskMemo').value.slice(0,3000),specialDuty: $('specialDutyFields').hidden?null:($('specialDutyPerson').value&&$('specialDutyType').value?{person:$('specialDutyPerson').value,type:$('specialDutyType').value,reason:$('specialDutyReason').value.slice(0,250)}:null)};if(t.specialDuty&&(!t.specialDuty.reason.trim()||!['非番','公休','休暇','その他'].includes(t.specialDuty.type)))return alert('特別対応の内容・勤務区分を確認してください');const conflicts=findTimeConflicts(t);if(conflicts.length){showSmartConflicts(t,conflicts);return}commitTask(t)};let pendingConflictTask=null;
 $('status').addEventListener('change',()=>{const show=$('status').value==='延期';$('postponeFields').hidden=!show;if(show){$('postponeDay').value||= $('day').value;$('postponeStart').value||=$('start').value;$('postponeEnd').value||=$('end').value}});
 function timeToMinutes(v){if(!/^\d{2}:\d{2}$/.test(v||''))return null;const [h,m]=v.split(':').map(Number);return h*60+m}
 function findTimeConflicts(t){const a=timeToMinutes(t.start),b=timeToMinutes(t.end);if(a===null||b===null||b<=a)return [];return state.tasks.filter(x=>{if(x.id===t.id||x.day!==t.day||['保留','中止','完了','済み'].includes(x.status))return false;const c=timeToMinutes(x.start),d=timeToMinutes(x.end);return c!==null&&d!==null&&d>c&&a<d&&c<b})}
@@ -186,7 +197,7 @@ function members(){return get('members').value.split(/[\n,、]+/).map(x=>x.trim(
 function ownerFor(c,people,name){const terms={訓練:/訓練|警防/,点検:/点検|警防|庁舎/,教養:/教養|研修/,署外業務:/予防|査察|警防/,署内業務:/庶務|事務|警防/}[c];if(!terms)return '';const auto=window.gyomuAssign?.(name,c);if(auto&&auto.name)return auto.name;const found=people.filter(x=>terms.test(x.role));return found.length===1?found[0].name:''}
 function node(tag,text){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x}
 function field(type,value,opts){const el=node(type);if(type==='select')for(const o of opts){const opt=node('option',o);opt.value=o;el.append(opt)}el.value=value||'';return el}
-function draw(){const root=get('bulkPreview');root.replaceChildren();if(!candidates.length)return;root.append(node('h3','登録前の確認・編集（'+candidates.length+'件）'));const wrap=node('div');wrap.className='scroll';const table=node('table');const head=node('tr');for(const t of ['登録','整理後の業務名','区分','担当者','優先度'])head.append(node('th',t));table.append(head);const people=members();candidates.forEach((r,i)=>{const tr=node('tr');const ck=field('input');ck.type='checkbox';ck.checked=r.enabled;ck.onchange=()=>r.enabled=ck.checked;let td=node('td');td.append(ck);tr.append(td);const name=field('input',r.name);name.oninput=()=>r.name=name.value;td=node('td');td.append(name);tr.append(td);const cat=field('select',r.category,['署内業務','署外業務','訓練','教養','点検','その他']);cat.onchange=()=>{r.category=cat.value};td=node('td');td.append(cat);tr.append(td);const own=field('input',r.owner);own.setAttribute('list','bulkStaff');own.placeholder='未割当';own.oninput=()=>r.owner=own.value;td=node('td');td.append(own);tr.append(td);const pri=field('select',r.priority,['要確認','高','中','低']);pri.onchange=()=>r.priority=pri.value;td=node('td');td.append(pri);tr.append(td);table.append(tr)});wrap.append(table);root.append(wrap);const datalist=node('datalist');datalist.id='bulkStaff';for(const p of people){const opt=node('option');opt.value=p.name;datalist.append(opt)}root.append(datalist);const note=node('p','※担当候補・優先度は自動確定しません。勤務状況と職務分担を確認してください。');note.className='muted';root.append(note);const save=node('button','チェックした業務をまとめて保存');save.onclick=()=>{const selected=candidates.filter(x=>x.enabled&&x.name.trim());if(!selected.length)return alert('保存対象の業務を選択してください');const date=get('day').value;if(!date)return alert('計画日を選択してください');if(!confirm(selected.length+'件を'+date+'の業務として保存しますか？'))return;const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);const key='gyomu_concierge_v02';let state;try{state=JSON.parse(localStorage.getItem(key)||'null')||{plans:{},tasks:[],handoffs:{}}}catch{alert('保存データを読み込めません');return}state.tasks=Array.isArray(state.tasks)?state.tasks:[];for(const x of selected)state.tasks.push({id:uid(),day:date,name:x.name.trim().slice(0,150),department:get('department').value,group:get('group').value,category:x.category,start:'',end:'',owner:x.owner.trim().slice(0,100),priority:x.priority==='要確認'?'中':x.priority,status:'未着手',memo:x.priority==='要確認'?'【優先度は要確認】':''});try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('保存できません。容量を確認してください');return}candidates=[];root.replaceChildren();alert('保存しました。業務一覧へ反映するため画面を再読み込みします。');location.reload()};root.append(save)}
+function draw(){const root=get('bulkPreview');root.replaceChildren();if(!candidates.length)return;root.append(node('h3','登録前の確認・編集（'+candidates.length+'件）'));const wrap=node('div');wrap.className='scroll';const table=node('table');const head=node('tr');for(const t of ['登録','整理後の業務名','区分','担当者','優先度'])head.append(node('th',t));table.append(head);const people=members();candidates.forEach((r,i)=>{const tr=node('tr');const ck=field('input');ck.type='checkbox';ck.checked=r.enabled;ck.onchange=()=>r.enabled=ck.checked;let td=node('td');td.append(ck);tr.append(td);const name=field('input',r.name);name.oninput=()=>r.name=name.value;td=node('td');td.append(name);tr.append(td);const cat=field('select',r.category,['署内業務','署外業務']);cat.onchange=()=>{r.category=cat.value};td=node('td');td.append(cat);tr.append(td);const own=field('input',r.owner);own.setAttribute('list','bulkStaff');own.placeholder='未割当';own.oninput=()=>r.owner=own.value;td=node('td');td.append(own);tr.append(td);const pri=field('select',r.priority,['要確認','高','中','低']);pri.onchange=()=>r.priority=pri.value;td=node('td');td.append(pri);tr.append(td);table.append(tr)});wrap.append(table);root.append(wrap);const datalist=node('datalist');datalist.id='bulkStaff';for(const p of people){const opt=node('option');opt.value=p.name;datalist.append(opt)}root.append(datalist);const note=node('p','※担当候補・優先度は自動確定しません。勤務状況と職務分担を確認してください。');note.className='muted';root.append(note);const save=node('button','チェックした業務をまとめて保存');save.onclick=()=>{const selected=candidates.filter(x=>x.enabled&&x.name.trim());if(!selected.length)return alert('保存対象の業務を選択してください');const date=get('day').value;if(!date)return alert('計画日を選択してください');if(!confirm(selected.length+'件を'+date+'の業務として保存しますか？'))return;const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);const key='gyomu_concierge_v02';let state;try{state=JSON.parse(localStorage.getItem(key)||'null')||{plans:{},tasks:[],handoffs:{}}}catch{alert('保存データを読み込めません');return}state.tasks=Array.isArray(state.tasks)?state.tasks:[];for(const x of selected)state.tasks.push({id:uid(),day:date,name:x.name.trim().slice(0,150),department:get('department').value,group:get('group').value,category:x.category,start:'',end:'',owner:x.owner.trim().slice(0,100),priority:x.priority==='要確認'?'中':x.priority,status:'未着手',memo:x.priority==='要確認'?'【優先度は要確認】':''});try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('保存できません。容量を確認してください');return}candidates=[];root.replaceChildren();alert('保存しました。業務一覧へ反映するため画面を再読み込みします。');location.reload()};root.append(save)}
 get('bulkAnalyze').onclick=()=>{const lines=get('bulkInput').value.split(/\r?\n/).map(tidy).filter(Boolean);if(!lines.length)return alert('箇条書きで業務を入力してください');if(lines.length>100)return alert('一度に100件以内で入力してください');const people=members();candidates=lines.map(name=>{const c=category(name);return {name,category:c,owner:ownerFor(c,people,s),priority:'要確認',enabled:true}});draw()};
 get('bulkClear').onclick=()=>{get('bulkInput').value='';candidates=[];get('bulkPreview').replaceChildren()};
 })();
@@ -363,7 +374,7 @@ const absent=people.filter(p=>(statuses[p.name]||'勤務')!=='勤務');
 const available=people.length-absent.length;
 const emtCount=people.filter(p=>p.emt&&(statuses[p.name]||'勤務')==='勤務').length;const roster=people.length?people.map(p=>{const st=statuses[p.name]||'勤務',partial=ranges.filter(x=>x.person===p.name),isAway=st!=='勤務';return `<div class="roster-row" style="${isAway?'background:#fff2e9;':''}"><button type="button" class="staff-day-button" data-staff-name="${esc(p.name)}">${esc(p.name)}</button>　${esc(p.rank||'')}${['署長（別枠）','会計年度任用職員（別枠）'].includes(p.group)?' <small>【日勤帯・両班共通】</small>':''}<label class="roster-leave-label">休暇<select class="roster-leave-select" data-leave-name="${esc(p.name)}" aria-label="${esc(p.name)}の休暇区分">${['公休','年休','夏休み','忌引き','病欠','結婚休暇','子の看護休暇','休暇','非番','週休','その他不在','勤務'].map(v=>`<option value="${v}" ${st===v?'selected':''}>${v}</option>`).join('')}</select></label>${partial.length?`<small style="color:#9b5a13">時間帯別：${esc(partial.map(x=>x.kind+' '+x.from+'～'+x.to).join('、'))}</small>`:''}<small>${p.emt?'🚑 救急救命士<br>':''}主担当：${esc((p.primary||[]).join('、')||'未設定')}<br>副担当：${esc((p.secondary||[]).join('、')||'未設定')}</small></div>`}).join(''):'<div class="empty-row">この年度・グループの名簿は未登録です。</div>';
 const special=plan.special||plan.notes||plan.remarks||'';
-$('overviewSheet').innerHTML=`<div class="sheet-head"><div><strong>業務計画</strong><div>${esc(date.value)}（${'日月火水木金土'[d.getDay()]}）　${esc(department)}</div></div><div class="duty">第${g}グループ 当直 <div style="font-size:12px;color:#607888;font-weight:400">令和${fy-2018}年度・名簿${people.length}名</div></div></div><div class="sheet-body"><aside class="roster-side"><div class="sheet-subtitle">当直グループの勤務・休暇</div><div class="empty-row" style="background:#eef6fb;color:#164c70;font-weight:700">名簿 ${people.length}名 ／ 終日休暇等 ${absent.length}名 ／ 勤務予定 ${available}名 ／ 救急救命士 ${emtCount}名</div><div class="empty-row" style="font-size:12px">氏名の下の「休暇」から選択できます（先頭は公休）。勤務に戻す場合は末尾の「勤務」を選択してください。</div>${roster}</aside><div>${blocks}</div></div><div class="sheet-subtitle">申し送り事項</div><div class="daily-foot">${esc((db.handoffs||{})[date.value]||'登録なし')}</div>`;
+$('overviewSheet').innerHTML=`<div class="sheet-head"><div><div class="sheet-plan-heading"><strong>業務計画</strong><button type="button" id="sheetAddTask" class="sheet-add-task">＋ 業務登録</button></div><div>${esc(date.value)}（${'日月火水木金土'[d.getDay()]}）　${esc(department)}</div></div><div class="duty">第${g}グループ 当直 <div style="font-size:12px;color:#607888;font-weight:400">令和${fy-2018}年度・名簿${people.length}名</div></div></div><div class="sheet-body"><aside class="roster-side"><div class="sheet-subtitle">当直グループの勤務・休暇</div><div class="empty-row" style="background:#eef6fb;color:#164c70;font-weight:700">名簿 ${people.length}名 ／ 終日休暇等 ${absent.length}名 ／ 勤務予定 ${available}名 ／ 救急救命士 ${emtCount}名</div><div class="empty-row" style="font-size:12px">氏名の下の「休暇」から選択できます（先頭は公休）。勤務に戻す場合は末尾の「勤務」を選択してください。</div>${roster}</aside><div>${blocks}</div></div><div class="sheet-subtitle">申し送り事項</div><div class="daily-foot">${esc((db.handoffs||{})[date.value]||'登録なし')}</div>`;
 }
 nav.addEventListener('click',show);date.value=$('day')?.value||fmt(new Date());date.addEventListener('change',render);
 $('overviewAdd').addEventListener('click',()=>{document.querySelector('[data-tab="plan"]').click();$('day').value=date.value;$('day').dispatchEvent(new Event('change'))});
@@ -538,11 +549,11 @@ date.addEventListener('change',()=>{feedback.textContent='';render()});el('overv
 const $=id=>document.getElementById(id);
 const view=$('homeScreen');if(!view)return;
 const panel=document.createElement('section');panel.className='help no-print';panel.style.cssText='margin:12px 0;background:#f0f7ff;border:1px solid #c8dbea';
-panel.innerHTML=`<h3 style="margin:0 0 8px">公休の自動入力（1G・2G勤務ローテーション）</h3>
+panel.innerHTML=`<h3 style="margin:0 0 8px">休暇曜日の設定・公休の自動入力（1G・2G勤務ローテーション）</h3>
 <p class="muted">4月2日の当直グループを基準に1日交互で判定します。対象職員の<strong>当直日に限り</strong>、2つの休みパターンをそれぞれ選び、共通する曜日のうち当直日に当たる日だけを公休として自動登録します。非当直日は公休扱いにしません。実際の勤務表で確認してください。</p>
 <div class="grid"><div><label for="autoOffPerson">対象職員</label><select id="autoOffPerson"></select></div><div><label for="autoOffStart">入力開始日</label><input id="autoOffStart" type="date"></div><div><label for="autoOffEvery">休みパターン①</label><select id="autoOffEvery"><option value="sun-mon-tue" selected>日曜日・月曜日・火曜日</option><option value="mon-tue-wed">月曜日・火曜日・水曜日</option><option value="tue-wed-thu">火曜日・水曜日・木曜日</option><option value="wed-thu-fri">水曜日・木曜日・金曜日</option><option value="thu-fri-sat">木曜日・金曜日・土曜日</option><option value="fri-sat-sun">金曜日・土曜日・日曜日</option><option value="sat-sun-mon">土曜日・日曜日・月曜日</option></select></div><div><label for="autoOffEvery2">休みパターン②</label><select id="autoOffEvery2"><option value="sun-mon-tue">日曜日・月曜日・火曜日</option><option value="mon-tue-wed" selected>月曜日・火曜日・水曜日</option><option value="tue-wed-thu">火曜日・水曜日・木曜日</option><option value="wed-thu-fri">水曜日・木曜日・金曜日</option><option value="thu-fri-sat">木曜日・金曜日・土曜日</option><option value="fri-sat-sun">金曜日・土曜日・日曜日</option><option value="sat-sun-mon">土曜日・日曜日・月曜日</option></select></div><div><label for="autoOffMonths">入力する期間</label><select id="autoOffMonths"><option value="1">1か月</option><option value="3" selected>3か月</option><option value="6">6か月</option><option value="12">12か月</option></select></div></div>
 <div class="actions"><button id="autoOffApply" type="button">公休予定を自動入力</button></div><p id="autoOffResult" class="muted" aria-live="polite">手動入力済みの勤務区分は上書きしません。</p>`;
-view.append(panel);
+view.insertBefore(panel,view.querySelector('.help'));
 const MASTER='gyomu_assignment_master_v1',ATT='gyomu_attendance_v22';
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch{return {}}};
 const pad=n=>String(n).padStart(2,'0');const fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -560,9 +571,17 @@ $('homeDate')?.addEventListener('change',populate);$('overviewDate')?.addEventLi
 const $=id=>document.getElementById(id),raw=$('smartRaw'),out=$('smartOrganizeResult'),apply=$('smartOrganize');
 if(!raw||!out||!apply)return;
 const panel=document.createElement('div');panel.id='memoPreview';panel.style.marginTop='10px';out.after(panel);
-const timePattern='(?:午前|午後)?\\s*(?:[01]?\\d|2[0-3])(?:[:：時][0-5]?\\d)?(?:分)?';
+// 明示入力は時刻解析に依存せず、HTMLのtime欄へ直接反映する。
+const helper=document.createElement('div');helper.className='help';helper.style.cssText='margin:10px 0;background:#fff;border:1px solid #bed4e5';
+helper.innerHTML='<strong>時刻が自動反映されない場合の確実入力</strong><div class="grid" style="margin-top:8px"><div><label for="memoDirectStart">開始時刻</label><input id="memoDirectStart" type="time" value="09:00"></div><div><label for="memoDirectEnd">終了時刻（任意）</label><input id="memoDirectEnd" type="time" value="10:00"></div></div><div class="actions"><button type="button" id="memoDirectApply">指定した時刻を業務登録欄へ反映</button></div><p class="muted" id="memoDirectStatus" aria-live="polite">メモから読み取れた時刻もここに表示します。必要なら修正してください。</p>';
+raw.after(helper);
+const directStart=helper.querySelector('#memoDirectStart'),directEnd=helper.querySelector('#memoDirectEnd');
+helper.querySelector('#memoDirectApply').addEventListener('click',()=>{const start=$('start'),end=$('end');start.value=directStart.value;end.value=directEnd.value;start.dispatchEvent(new Event('change',{bubbles:true}));end.dispatchEvent(new Event('change',{bubbles:true}));helper.querySelector('#memoDirectStatus').textContent='開始 '+(start.value||'未設定')+'／終了 '+(end.value||'未設定')+' を登録欄へ反映しました。';});
+// 時刻は「9時」「9時30分」「9:30」「午後3時」等、時刻表現がある場合だけ認識する。
+// 数量や「45分間」の45を時刻として誤認識しない。
+const timePattern='(?:午前|午後)?\\s*(?:[01]?\\d|2[0-3])(?:[:：][0-5]\\d|時(?!間)(?:[0-5]?\\d分?)?)';
 function clock(token){if(!token)return '';const pm=/午後/.test(token),am=/午前/.test(token),m=token.match(/(\d{1,2})(?:[:：時](\d{1,2}))?/);if(!m)return '';let h=+m[1],minute=+(m[2]||0);if(pm&&h<12)h+=12;if(am&&h===12)h=0;return h<24&&minute<60?String(h).padStart(2,'0')+':'+String(minute).padStart(2,'0'):''}
-const categories=[['署外業務',/出向|訪問|立入|査察|現地|外出|外部会議/],['訓練',/訓練|演習|操法/],['教養',/教養|研修|講習|勉強会/],['点検',/点検|検査|整備|修繕/]];
+const categories=[['署外業務',/出向|訪問|立入|査察|現地|外出|外部会議|出張|現場/]];
 function addMinutes(start,minutes){if(!start||!Number.isFinite(minutes)||minutes<=0)return '';const [h,m]=start.split(':').map(Number),total=h*60+m+minutes;return total>=1440?'':String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0')}
 function duration(chunk){
  // 「40～50分程度」は安全側の上限50分で計算。時間単位も対応。
@@ -585,8 +604,8 @@ function parse(){const source=raw.value.trim();if(!source)return [];
  const start=clock(range&&!durationAfterStart?range[1]:all[0]);
  const minutes=duration(chunk);
  const end=range&&!durationAfterStart?clock(range[2]):addMinutes(start,minutes);
- let name=chunk.replace(/\d{1,3}\s*(?:～|〜|~|－|-)\s*\d{1,3}\s*分(?:間|程度|くらい)?/g,' ').replace(/\d{1,2}\s*時間\s*\d{1,2}\s*分(?:間|程度|くらい)?/g,' ').replace(/\d{1,2}\s*時間(?:程度|くらい)?/g,' ').replace(/\d{1,3}\s*分(?:間|程度|くらい)?/g,' ').replace(new RegExp(timePattern,'g'),' ').replace(/^(本日|今日|明日|あす|翌日)[、，\s]*/,'').replace(/(?:から|まで|～|〜|－|-|~)/g,' ').replace(/\s+/g,' ').trim();
- if(!name)name=chunk;
+ let name=chunk.replace(/\d{1,3}\s*(?:～|〜|~|－|-)\s*\d{1,3}\s*分(?:間|程度|くらい)?/g,' ').replace(/\d{1,2}\s*時間\s*\d{1,2}\s*分(?:間|程度|くらい)?/g,' ').replace(/\d{1,2}\s*時間(?:程度|くらい)?/g,' ').replace(/\d{1,3}\s*分(?:間|程度|くらい)?/g,' ').replace(new RegExp(timePattern,'g'),' ').replace(/^(本日|今日|明日|あす|翌日)[、，\s]*/,'').replace(/(?:から|まで|～|〜|－|-|~)/g,' ').replace(/\s+/g,' ').replace(/^(?:に|から|より|の|で|は|を|、|，|：|:|・|－|-|～|〜|\s)+/,'').replace(/(?:を|に|で|の|から|より|まで|、|，|：|:)$/,'').trim();
+ if(!name)name=chunk.replace(new RegExp(timePattern,'g'),'').replace(/^(?:に|から|より|の|で|は|を|、|，|\s)+/,'').trim()||'業務名を確認';
  return {name:name.slice(0,150),category:(categories.find(c=>c[1].test(chunk))||['署内業務'])[0],start,end,memo:chunk,index:i};});}
 let items=[];
 function render(){items=parse();panel.replaceChildren();if(!items.length){out.textContent='';return}out.textContent=items.length+'件の業務候補を読み取りました。内容と時間を確認してから下の登録欄に反映してください。';
@@ -594,8 +613,19 @@ function render(){items=parse();panel.replaceChildren();if(!items.length){out.te
  const heading=document.createElement('strong');heading.textContent=(i+1)+'．'+item.name;card.append(heading);
  const info=document.createElement('p');info.className='muted';info.textContent=item.category+' ／ '+(item.start||'開始時刻未指定')+(item.end?'〜'+item.end:'');card.append(info);
  const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent='この業務を下の登録欄に反映';btn.onclick=()=>fill(item);card.append(btn);panel.append(card);});}
-function fill(item){$('editId').value='';$('taskName').value=item.name;$('category').value=item.category;$('start').value=item.start||'';$('end').value=item.end||'';$('taskMemo').value=item.memo;$('taskName').dispatchEvent(new Event('input',{bubbles:true}));$('taskMemo').dispatchEvent(new Event('input',{bubbles:true}));out.textContent='「'+item.name+'」を登録欄へ反映しました。担当者と日時を確認し「業務を保存」を押してください。';$('taskName').scrollIntoView({behavior:'smooth',block:'center'});}
-raw.addEventListener('input',render);apply.addEventListener('click',()=>{if(!items.length){render();}if(items.length)fill(items[0]);else out.textContent='業務内容メモを入力してください。'});
+function fill(item,silent=false){$('editId').value='';$('taskName').value=item.name;$('category').value=item.category;$('start').value=item.start||'09:00';$('end').value=item.end||'';directStart.value=item.start||'09:00';directEnd.value=item.end||'';$('taskMemo').value=item.memo;$('taskName').dispatchEvent(new Event('input',{bubbles:true}));$('taskMemo').dispatchEvent(new Event('input',{bubbles:true}));if(!silent){out.textContent='「'+item.name+'」を登録欄へ反映しました。担当者と日時を確認し「業務を保存」を押してください。';$('taskName').scrollIntoView({behavior:'smooth',block:'center'});}}
+const clearMemoButton=document.getElementById('clearSmartMemo');
+clearMemoButton.addEventListener('click',()=>{
+ if(!raw.value.trim()&&!document.getElementById('taskName').value.trim())return;
+ if(!confirm('入力中の業務内容メモと、登録欄に自動反映した内容を削除しますか？\n※保存済みの業務予定は削除されません。'))return;
+ raw.value='';items=[];panel.replaceChildren();out.textContent='';
+ directStart.value='';directEnd.value='';
+ const formReset=document.getElementById('resetTask');
+ if(formReset)formReset.click();
+ const status=helper.querySelector('#memoDirectStatus');if(status)status.textContent='入力内容を削除しました。';
+ raw.focus();
+});
+raw.addEventListener('input',()=>{render();if(items.length){fill(items[0],true);helper.querySelector('#memoDirectStatus').textContent=items[0].start?'開始 '+items[0].start+' を認識しました。時刻を確認してください。':'時刻を認識できませんでした。上の時刻欄から指定してください。'}else{directStart.value='09:00';directEnd.value='';['taskName','end','taskMemo'].forEach(id=>$(id).value='');$('start').value='09:00';}});apply.addEventListener('click',()=>{if(!items.length){render();}if(items.length)fill(items[0]);else out.textContent='業務内容メモを入力してください。'});
 })();
 </script>
 <script>/* 日付移動：業務計画一覧・業務登録。既存の変更イベントで表示を再描画 */
@@ -607,7 +637,7 @@ raw.addEventListener('input',render);apply.addEventListener('click',()=>{if(!ite
 <script>
 (()=>{'use strict';
 const root=document.createElement('section');root.id='proactiveAssist';root.setAttribute('aria-live','polite');
-const overview=document.getElementById('dailyOverview');overview.insertBefore(root,document.getElementById('dailyNoticePanel'));
+const overview=document.getElementById('dailyOverview');overview.insertBefore(root,document.getElementById('dailyNoticePanel'));overview.addEventListener('click',e=>{if(e.target.closest('#sheetAddTask'))document.getElementById('overviewAdd').click()});
 const $=id=>document.getElementById(id),fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const read=()=>{try{return JSON.parse(localStorage.getItem('gyomu_concierge_v02')||'{}')||{}}catch{return {}}};
 const date=s=>new Date(s+'T12:00:00'),diff=(a,b)=>Math.round((date(a)-date(b))/86400000);
@@ -621,10 +651,250 @@ if(remaining<=1){count++;card((remaining===0?'本日':'明日')+'の業務確認
 const overdue=all.filter(t=>t.day<selected&&!['済み','完了','中止','延期'].includes(t.status)).sort((a,b)=>b.day.localeCompare(a.day));if(overdue.length){count++;card('過去日の未完了業務 '+overdue.length+'件','例：'+overdue.slice(0,3).map(t=>t.day+' '+t.name).join('／')+'。実施状況や延期の要否を確認してください。','進捗管理を開く',()=>document.querySelector('[data-tab="progress"]').click())}
 const missing=upcoming.filter(t=>!t.owner||!t.start);if(missing.length){count++;card('担当・時刻の未設定 '+missing.length+'件',missing.slice(0,3).map(t=>t.day+' '+t.name).join('／')+'。勤務表と照合して設定してください。','業務登録を開く',()=>document.querySelector('[data-tab="plan"]').click())}
 if(!count)card('現在、優先確認の候補はありません','今後7日間の登録業務と過去の未完了記録を確認しました。予定を追加すると、関連記録や確認事項を表示します。');
-const foot=document.createElement('p');foot.className='assist-note';foot.textContent='※この版の先回り判定は端末内の記録を使うルールベース処理です。生成AIの自動推論や外部送信は行いません。過去記録は同じブラウザに保存されたものが対象です。';root.append(foot)}
+const foot=document.createElement('p');foot.className='assist-note';foot.textContent='※この版の先回り判定は端末内の記録を使うルールベース処理です。生成AIの自動推論や外部送信は行いません。過去記録は同じブラウザに保存されたものが対象です。';root.append(foot);
+const details=document.createElement('details');details.className='assist-details';
+const summary=document.createElement('summary');summary.textContent=count?`確認候補 ${count}件　詳細を開く`:'確認候補なし　詳細を開く';details.append(summary);
+[...root.querySelectorAll('.assist-item')].forEach(item=>details.append(item));details.append(foot);
+root.append(details);
+}
 $('overviewDate').addEventListener('change',render);document.getElementById('overviewNav').addEventListener('click',()=>setTimeout(render,0));document.addEventListener('click',e=>{if(e.target.closest('#overviewPrevDay,#overviewNextDay'))setTimeout(render,0)});window.addEventListener('storage',render);
 // Open with the proactive dashboard instead of settings.
 document.getElementById('overviewNav').click();render();
+})();
+</script>
+<script>
+/* 計画日・メモ登録を簡単にする補助機能。既存保存データは維持。 */
+(function(){
+'use strict';
+const el=id=>document.getElementById(id);
+const dateObj=s=>new Date(s+'T12:00:00');
+function dutyGroup(day){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
+ const d=dateObj(day),fy=d.getMonth()<3?d.getFullYear()-1:d.getFullYear();
+ const anchorData=(()=>{try{return JSON.parse(localStorage.getItem('gyomu_home_anchor_v1')||'{}')}catch{return {}}})();
+ const anchor=Number(anchorData[fy]||el('homeAnchor')?.value||1);
+ const base=new Date(fy,3,2,12),delta=Math.round((d-base)/86400000);
+ return '第'+(Math.abs(delta)%2===0?anchor:3-anchor)+'グループ';
+}
+function syncDuty(){
+ const day=el('day')?.value,g=dutyGroup(day);if(!g)return;
+ if(el('group')){el('group').value=g;el('group').dispatchEvent(new Event('change',{bubbles:true}));}
+ if(el('taskGroup')&&!el('editId')?.value)el('taskGroup').value=g;
+ const info=el('dutyAutoInfo');if(info)info.textContent='計画日から '+g+' を自動選択しました（4月2日の基準グループに基づく）。';
+}
+function init(){
+ const day=el('day'),group=el('group'),raw=el('smartRaw'),save=el('saveTask');if(!day||!group||!raw||!save)return;
+ if(!el('dutyAutoInfo')){const p=document.createElement('p');p.id='dutyAutoInfo';p.className='muted';p.setAttribute('aria-live','polite');group.after(p);}
+ // 既存のloadDayハンドラが先に実行されるよう、後から登録する。
+ day.addEventListener('change',syncDuty);
+ el('homeAnchor')?.addEventListener('change',syncDuty);
+ syncDuty();
+ const area=el('smartOrganizePanel');if(!area||el('memoQuickSave'))return;
+ const actions=area.querySelector('.actions');if(!actions)return;
+ const button=document.createElement('button');button.id='memoQuickSave';button.type='button';button.textContent='メモから業務を登録';button.title='メモを解析して登録欄へ反映し、内容を確認して保存';actions.prepend(button);
+ const hint=document.createElement('p');hint.className='muted';hint.id='memoQuickStatus';hint.setAttribute('aria-live','polite');hint.textContent='メモを入力すると業務名と時刻の候補を自動反映します。確認後、このボタン1回で登録できます。';actions.after(hint);
+ button.addEventListener('click',()=>{
+  const status=el('memoQuickStatus');
+  if(!raw.value.trim()){status.textContent='先に業務内容メモを入力してください。';raw.focus();return;}
+  // 既存の解析・反映処理を利用。手動修正した入力は上書きしない。
+  if(!el('taskName')?.value.trim())el('smartOrganize')?.click();
+  if(!el('taskName')?.value.trim()){status.textContent='業務名を読み取れませんでした。整理後の業務名を入力してください。';el('taskName')?.focus();return;}
+  if(!el('day')?.value){status.textContent='計画日を選択してください。';return;}
+  const name=el('taskName').value,tm=el('start')?.value||'時刻未設定';
+  if(!confirm('次の業務を登録しますか？\n日付：'+el('day').value+'\n当直：'+el('taskGroup').value+'\n業務：'+name+'\n開始：'+tm+'\n※内容を確認してください。'))return;
+  save.click();
+  status.textContent='登録操作を実行しました。保存結果は業務一覧で確認してください。';
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<style>
+/* 業務登録画面の操作を最小化。既存の保存処理は変更しない */
+#plan #smartOrganize,#plan #memoQuickSave,#plan #memoDirectApply,#plan #newTask{display:none!important}
+#plan #memoDirectStatus{font-size:12px}
+#plan #memoDirectStart,#plan #memoDirectEnd{max-width:100%}
+#plan #clearSmartMemo{font-size:12px;padding:6px 10px}
+#plan #smartOrganizePanel>p.muted{font-size:12px;line-height:1.5}
+#plan #memoPreview button{font-size:12px;padding:6px 9px}
+#plan #memoPreview .memo-choice{margin:5px 0}
+#plan .task-extra-details{margin:12px 0;padding:12px;border:1px solid #d8e4eb;border-radius:10px}
+#plan .task-extra-details summary{cursor:pointer;font-weight:700;color:#245779}
+#plan .task-extra-details[open] summary{margin-bottom:12px}
+#plan .task-primary-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+<script>
+(()=>{'use strict';
+function init(){
+ const byId=id=>document.getElementById(id),plan=byId('plan'),raw=byId('smartRaw');if(!plan||!raw)return;
+ const memoPanel=byId('smartOrganizePanel');
+ // ボタンによる二重反映を廃止。メモ入力時の既存自動解析を使用。
+ const info=memoPanel?.querySelector('p.muted');if(info)info.textContent='メモを入力すると、業務名・時刻・区分が下の登録欄に自動反映されます。内容を確認して「業務を保存」を押してください。';
+ const clear=byId('clearSmartMemo');if(clear)clear.textContent='入力をクリア';
+ const helper=byId('memoDirectStart')?.closest('.help');if(helper){
+   // 補助時刻欄は重複するため撤去。登録欄の時刻を直接編集できる。
+   helper.hidden=true;
+ }
+ const preview=byId('memoPreview');if(preview){
+   const details=document.createElement('details');details.className='task-extra-details';details.id='memoCandidates';
+   const summary=document.createElement('summary');summary.textContent='複数の業務候補を選ぶ';details.append(summary);
+   preview.parentNode.insertBefore(details,preview);details.append(preview);
+   const observer=new MutationObserver(()=>{const n=preview.children.length;details.hidden=n<=1;summary.textContent='業務候補を選ぶ（'+n+'件）';});
+   observer.observe(preview,{childList:true});details.hidden=preview.children.length<=1;
+ }
+ const grid=byId('taskName')?.closest('.grid');
+ if(grid){
+   const extra=document.createElement('details');extra.className='task-extra-details';extra.id='taskExtraSettings';
+   const summary=document.createElement('summary');summary.textContent='担当者・補足などの詳細設定';extra.append(summary);
+   const inner=document.createElement('div');inner.className='grid';extra.append(inner);
+   for(const id of ['taskDepartment','taskSection','taskGroup','owner','priority','status']){
+     const input=byId(id);if(input&&input.parentElement&&input.parentElement.parentElement===grid)inner.append(input.parentElement);
+   }
+   grid.after(extra);
+   // 編集中は進捗・担当を見落とさないよう詳細を開く。
+   byId('editId')?.addEventListener('change',()=>{if(byId('editId').value)extra.open=true;});
+ }
+ const savePlan=byId('savePlan');if(savePlan){
+   const wrap=savePlan.closest('.actions');if(wrap){
+     const details=document.createElement('details');details.className='task-extra-details';
+     details.innerHTML='<summary>計画情報の保存・その他の操作</summary>';
+     wrap.parentNode.insertBefore(details,wrap);details.append(wrap);
+   }
+ }
+ // メモが空の場合は開始時刻09:00を保持。解析不能でも直接修正できる。
+ raw.addEventListener('input',()=>{if(!raw.value.trim()&&!byId('start').value)byId('start').value='09:00';});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script>
+/* メモ入力と業務登録欄の同期を独立して保証する */
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  function readMemo(text){
+    const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    if(!lines.length)return null;
+    const line=lines[0];
+    const time=/((?:午前|午後)?\s*(?:[01]?\d|2[0-3])\s*(?:時(?:[0-5]?\d分?)?|[:：][0-5]\d))/;
+    const match=line.match(time);
+    let start='09:00',end='';
+    if(match){
+      const nums=match[1].match(/(\d{1,2})(?:\s*(?:時|[:：])\s*(\d{1,2}))?/);
+      if(nums){
+        let hour=Number(nums[1]),min=Number(nums[2]||0);
+        if(/午後/.test(match[1])&&hour<12)hour+=12;
+        if(/午前/.test(match[1])&&hour===12)hour=0;
+        start=String(hour).padStart(2,'0')+':'+String(min).padStart(2,'0');
+      }
+      const after=line.slice(match.index+match[0].length);
+      const span=after.match(/(?:から|より)?\s*(\d{1,2})\s*時間(?:\s*(\d{1,2})\s*分)?|(?:から|より)?\s*(\d{1,3})\s*(?:～|〜|~|-)\s*(\d{1,3})\s*分|(?:から|より)?\s*(\d{1,3})\s*分(?:間|程度)?/);
+      if(span){
+        const minutes=span[1]?Number(span[1])*60+Number(span[2]||0):span[4]?Number(span[4]):Number(span[5]||0);
+        const [h,m]=start.split(':').map(Number),total=h*60+m+minutes;
+        if(total<1440)end=String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');
+      }
+    }
+    let name=line.replace(/(?:午前|午後)?\s*\d{1,2}\s*(?:時(?:[0-5]?\d分?)?|[:：][0-5]\d)/g,' ')
+      .replace(/\d{1,3}\s*(?:～|〜|~|-)\s*\d{1,3}\s*分(?:間|程度)?/g,' ')
+      .replace(/\d{1,2}\s*時間(?:\s*\d{1,2}\s*分)?/g,' ')
+      .replace(/\d{1,3}\s*分(?:間|程度)?/g,' ')
+      .replace(/^(?:今日|本日|明日|翌日)\s*/,'')
+      .replace(/^(?:から|より|に|で|、|，|\s)+/,'').trim();
+    name=name.replace(/^(?:から|より|に|で)\s*/,'').trim()||line;
+    return {name,start,end,category:/出向|訪問|立入|査察|現地|外出|出張|現場/.test(line)?'署外業務':'署内業務',memo:line};
+  }
+  function sync(){
+    const raw=$('smartRaw'),data=readMemo(raw?.value||'');
+    if(!raw)return;
+    const fields={taskName:data?.name||'',start:data?.start||'09:00',end:data?.end||'10:00',category:data?.category||'署内業務',taskMemo:data?.memo||''};
+    for(const [id,value] of Object.entries(fields)){
+      const input=$(id);if(!input)continue;
+      if(input.value!==value){input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));}
+    }
+    const status=$('memoSyncStatus');
+    if(status)status.textContent=data?'自動反映済み：'+data.name+' ／ '+data.start+(data.end?'～'+data.end:''):'メモを入力すると、下の登録欄に自動反映します。';
+  }
+  function init(){
+    const raw=$('smartRaw');if(!raw)return;
+    if(!$('memoSyncStatus')){
+      const status=document.createElement('p');status.id='memoSyncStatus';status.className='muted';
+      status.setAttribute('aria-live','polite');raw.insertAdjacentElement('afterend',status);
+    }
+    raw.addEventListener('input',()=>queueMicrotask(sync));
+    raw.addEventListener('change',sync);
+    if(raw.value.trim())sync();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
+</script>
+
+<style>
+#aiMemoBridge{margin:12px 0;padding:13px;border:1px solid #bdd4e5;border-radius:12px;background:#f4f9fd}
+#aiMemoBridge summary{cursor:pointer;font-weight:700}
+#aiMemoBridge textarea{width:100%;min-height:90px;margin:7px 0}
+#aiMemoBridge .ai-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#aiMemoBridge .ai-row button{font-size:13px}
+#aiMemoBridge .ai-note{font-size:12px;color:#536574}
+</style>
+<script>
+/* API料金なし: ChatGPTで整理したJSONを安全に確認・反映する */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+function init(){
+ const raw=$('smartRaw'),panel=$('smartOrganizePanel');
+ if(!raw||!panel||$('aiMemoBridge'))return;
+ const details=document.createElement('details');details.id='aiMemoBridge';
+ details.innerHTML='<summary>✨ ChatGPTでメモを整理（任意）</summary>'+
+ '<p class="ai-note">メモは通常の自動整理も利用できます。文章の意味をAIで整理したい場合だけ使用してください。ChatGPTへの自動送信は行いません。</p>'+
+ '<div class="ai-row"><button type="button" id="aiCopyPrompt">AI整理用の文章をコピー</button></div>'+
+ '<label for="aiPasteResult">ChatGPTの整理結果（JSON）を貼り付け</label>'+
+ '<textarea id="aiPasteResult" placeholder="ChatGPTの回答を貼り付け"></textarea>'+
+ '<div class="ai-row"><button type="button" id="aiParseResult">登録候補を表示</button></div>'+
+ '<div id="aiCandidates" aria-live="polite"></div>'+
+ '<p class="ai-note">個人情報・内部資料は、組織が承認した環境以外に送信しないでください。AIが判断できない日時は確認してから保存してください。</p>';
+ panel.append(details);
+ $('aiCopyPrompt').addEventListener('click',async()=>{
+  if(!raw.value.trim()){alert('先に業務内容メモを入力してください。');return;}
+  const prompt='次の業務メモを読み取り、業務予定の候補に整理してください。回答はJSON配列のみ（説明・コードフェンスなし）。各要素のキーは name,day,start,end,category,memo とし、日付はYYYY-MM-DD、時刻はHH:MM、区分は「署内業務」か「署外業務」のみ。開始時刻が不明なら09:00、終了時刻が不明なら10:00を初期値として用い、memoに「時刻は仮設定」と明記。事実を創作しない。複数業務は別要素。日付の解釈基準日は'+($('day')?.value||'未設定')+'。担当者は推測しない。\n【業務メモ】\n'+raw.value;
+  try{await navigator.clipboard.writeText(prompt);$('aiCandidates').textContent='依頼文をコピーしました。ChatGPTに貼り付け、回答のJSONを下欄に貼り付けてください。';}
+  catch{const t=$('aiPasteResult');t.value=prompt;t.select();$('aiCandidates').textContent='自動コピーできませんでした。下欄の文章をコピーしてChatGPTへ貼り付けてください。';}
+ });
+ let candidates=[];
+ $('aiParseResult').addEventListener('click',()=>{
+  const target=$('aiCandidates');target.replaceChildren();candidates=[];
+  try{
+   let text=$('aiPasteResult').value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+   const parsed=JSON.parse(text);
+   if(!Array.isArray(parsed)||!parsed.length||parsed.length>30)throw Error('1～30件のJSON配列が必要です');
+   candidates=parsed.map(x=>{
+    if(!x||typeof x!=='object'||typeof x.name!=='string'||!x.name.trim())throw Error('業務名がありません');
+    const clock=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:null;
+    return {name:x.name.trim().slice(0,150),day:typeof x.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)?x.day:null,start:clock(x.start)||'09:00',end:clock(x.end)||'10:00',category:x.category==='署外業務'?'署外業務':'署内業務',memo:typeof x.memo==='string'?x.memo.slice(0,3000):''};
+   });
+   const heading=document.createElement('p');heading.textContent=candidates.length+'件の登録候補（保存前に内容を確認してください）';target.append(heading);
+   candidates.forEach((item,i)=>{
+    const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.style.margin='4px';
+    btn.textContent=(i+1)+'：'+item.name+'（'+item.start+'～'+item.end+'）';
+    btn.addEventListener('click',()=>{
+     if(item.day&&$('day')){$('day').value=item.day;$('day').dispatchEvent(new Event('change',{bubbles:true}));}
+     for(const [id,val] of Object.entries({taskName:item.name,start:item.start,end:item.end,category:item.category,taskMemo:item.memo})){
+      const input=$(id);if(input){input.value=val;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));}
+     }
+     $('aiCandidates').querySelectorAll('button').forEach(b=>b.style.fontWeight='normal');btn.style.fontWeight='bold';
+     const status=$('memoSyncStatus');if(status)status.textContent='AI候補を反映しました。確認後「業務を保存」を押してください。';
+     $('taskName')?.scrollIntoView({block:'center',behavior:'smooth'});
+    });
+    target.append(btn);
+   });
+  }catch(e){target.textContent='読み取りできませんでした：'+e.message+'。ChatGPTのJSON配列をそのまま貼り付けてください。';}
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body></html>
